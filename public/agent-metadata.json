@@ -1,0 +1,61 @@
+{
+  "name": "BSC Agent Blink",
+  "description": "AI agent that generates interactive Blinks (Blockchain Links) for on-chain actions on BNB Smart Chain. Supports BNB transfers, PancakeSwap token swaps, and BNB staking delegation.",
+  "version": "0.1.0",
+  "created": "2025-01-01T00:00:00.000Z",
+  "capabilities": [
+    "blink-generation",
+    "bnb-transfer",
+    "token-swap",
+    "bnb-staking",
+    "multi-channel"
+  ],
+  "platforms": [
+    "api",
+    "telegram",
+    "discord",
+    "elizaos"
+  ],
+  "services": [
+    {
+      "type": "http",
+      "name": "BSC Agent Blink API",
+      "url": "/api/agent"
+    },
+    {
+      "type": "blink-actions",
+      "name": "Transfer BNB",
+      "url": "/api/actions/transfer"
+    },
+    {
+      "type": "blink-actions",
+      "name": "Swap on PancakeSwap",
+      "url": "/api/actions/swap"
+    },
+    {
+      "type": "blink-actions",
+      "name": "Stake BNB",
+      "url": "/api/actions/stake"
+    }
+  ],
+  "blinkActions": [
+    {
+      "type": "transfer",
+      "name": "Transfer BNB",
+      "description": "Send native BNB to any address on BNB Smart Chain",
+      "endpoint": "/api/actions/transfer"
+    },
+    {
+      "type": "swap",
+      "name": "Swap on PancakeSwap",
+      "description": "Swap BNB for any BSC token via PancakeSwap V2 Router",
+      "endpoint": "/api/actions/swap"
+    },
+    {
+      "type": "stake",
+      "name": "Stake BNB",
+      "description": "Delegate BNB to a validator for staking rewards",
+      "endpoint": "/api/actions/stake"
+    }
+  ]
+}
