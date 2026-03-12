@@ -9,7 +9,9 @@
     "lint": "next lint",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
-    "db:migrate": "prisma migrate dev"
+    "db:migrate": "prisma migrate dev",
+    "plugin:build": "cd packages/plugin-bsc-agent-blink && npm run build",
+    "plugin:dev": "cd packages/plugin-bsc-agent-blink && npm run dev"
   },
   "dependencies": {
     "@dialectlabs/blinks": "^0.22.5",

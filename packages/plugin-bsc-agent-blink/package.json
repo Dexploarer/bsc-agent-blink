@@ -1,0 +1,96 @@
+{
+  "name": "@bsc-agent-blink/plugin-elizaos",
+  "description": "ElizaOS plugin for BSC Agent Blink — AI-powered interactive Blinks for BNB Smart Chain transfers, swaps, and staking",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "packageType": "plugin",
+  "platform": "node",
+  "license": "MIT",
+  "keywords": [
+    "elizaos",
+    "elizaos-plugin",
+    "bnb-chain",
+    "bsc",
+    "blinks",
+    "transfer",
+    "swap",
+    "stake",
+    "pancakeswap",
+    "agent-blink"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Dexploarer/bsc-agent-blink.git",
+    "directory": "packages/plugin-bsc-agent-blink"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./src/index.ts",
+      "bun": "./src/index.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "package.json"
+  ],
+  "dependencies": {
+    "@elizaos/core": "next",
+    "viem": "^2.22.9"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.0",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "bun test"
+  },
+  "agentConfig": {
+    "pluginType": "elizaos:plugin:1.0.0",
+    "pluginParameters": {
+      "BSC_RPC_URL": {
+        "type": "string",
+        "description": "RPC endpoint for BNB Smart Chain. Defaults to the public BSC RPC.",
+        "required": false,
+        "default": "https://bsc-dataseed.binance.org/"
+      },
+      "BSC_CHAIN_ID": {
+        "type": "string",
+        "description": "Chain ID: '56' for mainnet, '97' for testnet.",
+        "required": false,
+        "default": "56"
+      },
+      "BSC_AGENT_BASE_URL": {
+        "type": "string",
+        "description": "Base URL where the BSC Agent Blink API is hosted (e.g. https://your-agent.example.com). Required for generating Blink action URLs.",
+        "required": true,
+        "minLength": 1
+      },
+      "PANCAKESWAP_ROUTER": {
+        "type": "string",
+        "description": "PancakeSwap V2 Router contract address. Defaults to the official BSC mainnet router.",
+        "required": false,
+        "default": "0x10ED43C718714eb63d5aA57B78B54704E256024E"
+      },
+      "BSC_STAKING_CONTRACT": {
+        "type": "string",
+        "description": "BSC native staking contract address.",
+        "required": false,
+        "default": "0x0000000000000000000000000000000000002001"
+      },
+      "BSC_DEFAULT_VALIDATOR": {
+        "type": "string",
+        "description": "Default validator address for BNB staking delegation.",
+        "required": false,
+        "default": "0x295e26495CEF6F69dFA69911d9D8e4F3bBadB89B"
+      }
+    }
+  }
+}
