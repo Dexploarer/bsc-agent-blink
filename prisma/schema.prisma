@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AgentSession {
+  id        String       @id @default(cuid())
+  channel   String       @db.VarChar(50)
+  channelId String?      @db.VarChar(255)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  logs      BlinkLog[]
+
+  @@index([channel])
+}
+
+model BlinkLog {
+  id          String       @id @default(cuid())
+  sessionId   String
+  session     AgentSession @relation(fields: [sessionId], references: [id])
+  prompt      String       @db.Text
+  blinkType   String?      @db.VarChar(50)
+  blinkUrl    String?      @db.Text
+  agentReply  String       @db.Text
+  createdAt   DateTime     @default(now())
+
+  @@index([sessionId])
+  @@index([blinkType])
+}
